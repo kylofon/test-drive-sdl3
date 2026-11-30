@@ -1,5 +1,5 @@
 #pragma once
-/* Key bindings (the launcher's Game settings > Key Bindings, handed over with --keys), shared by the DOS
+/* Key bindings (the launcher's Game settings > Key bindings, handed over with --keys), shared by the DOS
  * hosts (host.c) and the Amiga host (amiga/ahost.c). PORT: the originals have no key bindings.
  *
  * A key is a PC keyboard's place: its XT set-1 make code, KB_GREY for the keys sent after an E0 prefix

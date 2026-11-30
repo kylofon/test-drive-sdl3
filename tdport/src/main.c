@@ -6,7 +6,7 @@
  *   --game-dir  folder with the original game files (default: "Game" next to the working directory)
  *   --scale     initial window scale (default 3)
  *   --keys      key bindings while driving, "name=code,..." for the actions not on their default keys (the
- *               launcher's Game settings > Key Bindings; keybind.c)
+ *               launcher's Game settings > Key bindings; keybind.c)
  *   --check     load and verify the original executable, print a summary and exit (no window)
  * Hercules build (tdport-herc) only:
  *   --monitor   phosphor colour: green (default), amber or white

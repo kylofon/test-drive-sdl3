@@ -1,4 +1,4 @@
-// keys.h -- the game's keys that can be changed (Game settings > Key Bindings), kept in settings.ini and
+// keys.h -- the game's keys that can be changed (Game settings > Key bindings), kept in settings.ini and
 // handed to the port with --keys.
 //
 // A key is a PC keyboard's place: its XT make code, GREY for the keys sent with an E0 prefix (arrows, Home,
@@ -51,7 +51,7 @@ void Save(const Bindings& bindings);
 // "Shift+F", "Up"; "(none)" for 0.
 wxString Name(int key);
 
-// The versions an action is in, for the Key Bindings page: "DOS", "Amiga" or empty for both.
+// The versions an action is in, for the Key bindings page: "DOS", "Amiga" or empty for both.
 wxString VersionsNote(int versions);
 
 // The --keys argument for a version (DOS or AMIGA): its actions not on their default keys, "name=0x21,...";

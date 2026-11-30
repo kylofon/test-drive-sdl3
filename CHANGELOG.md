@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Launcher: the window shows only the game files and Play; Version, Options, Graphics and Key bindings are pages of the Game settings menu, each with Apply and Cancel.
+- A picture that isn't changing is drawn again after Alt+Enter, a window resize or the window being uncovered.
+
 ## 0.3.0
 
 - The Amiga version (`tdport-amiga.exe`): the whole game, run from the disk image (`.adf`) directly.

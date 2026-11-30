@@ -10,7 +10,7 @@ Hercules, and the Amiga release. Not an emulator. The original game files are no
 * Driving keys read while held, not only through key repeat.
 * Key bindings for the driving and game keys.
 * Fixes to crashes and original bugs (see `CHANGELOG.md`; the Amiga bugs can be kept with `--original-bugs`).
-* A launcher to pick the version, game folder, options and keys.
+* A launcher to pick the version, game folder, options, graphics and keys.
 
 ## How to play (Windows)
 
@@ -70,7 +70,7 @@ cmake --build tdport/build
 | `--bios-keys` | Driving keys only through key repeat, as the original. DOS only |
 | `--monitor COLOUR` | Phosphor colour: `green` (default), `amber` or `white`. Hercules only |
 | `--original-bugs` | Keep the original's bugs instead of the fixes. Amiga only |
-| `--keys NAME=CODE,...` | Key bindings (the launcher's Game settings > Key Bindings) |
+| `--keys NAME=CODE,...` | Key bindings (the launcher's Game settings > Key bindings) |
 | `--check` | Check that the game executable loads, then exit |
 
 ## Controls
@@ -80,7 +80,7 @@ cmake --build tdport/build
 * P pause, D gear box always shown, O gate shifting with the joystick. Esc: leave.
 * Ctrl-J joystick, Ctrl-K keyboard, Ctrl-Q / Ctrl-S sound off / on (DOS). M music, S sound effects (Amiga).
 * A gamepad acts as the joystick (left stick or D-pad, A = fire).
-* The launcher's Game settings > Key Bindings changes the driving and game keys.
+* The launcher's Game settings > Key bindings changes the driving and game keys.
 
 ## Layout
 

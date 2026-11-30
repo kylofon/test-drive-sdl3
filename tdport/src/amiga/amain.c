@@ -6,7 +6,7 @@
  *   --scale          initial window scale (default 3)
  *   --original-bugs  keep the original's bugs instead of the port's fixes (port/amiga/README.md)
  *   --keys           key bindings while driving, "name=code,..." for the actions not on their default keys (the
- *                    launcher's Game settings > Key Bindings; ../keybind.c)
+ *                    launcher's Game settings > Key bindings; ../keybind.c)
  *   --check          load and verify td, unpack every Pckd file of the disk, print a summary and exit (no window)
  */
 #define SDL_MAIN_HANDLED

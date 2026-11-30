@@ -1,9 +1,10 @@
-// launcher.h -- the launcher window: choose a version, its game folder and options, then Play. Game settings >
-// Key Bindings is shown in the window in its place to change the keys.
+// launcher.h -- the launcher window: the game folder, then Play. The pages of Game settings (Version, Options,
+// Graphics, Key bindings) are shown in the window in its place.
 #pragma once
 
 #include <wx/frame.h>
 
+#include <utility>
 #include <vector>
 
 #include "keys.h"
@@ -14,12 +15,25 @@ class wxCheckBox;
 class wxChoice;
 class wxRadioButton;
 class wxSimplebook;
+class wxSizer;
 class wxSpinCtrl;
 class wxStaticBitmap;
 class wxStaticText;
 class wxTextCtrl;
 
 extern const char* const APP_TITLE;
+
+// The values of the check boxes, radio buttons, choices and spin controls on a page, to put back on Cancel.
+class PageValues {
+public:
+    void Take(wxWindow* page);
+    // Puts the values back without events; the caller updates what depends on them.
+    void Restore() const;
+    void Clear() { values_.clear(); }
+
+private:
+    std::vector<std::pair<wxWindow*, int>> values_;
+};
 
 class LauncherFrame : public wxFrame {
 public:
@@ -30,7 +44,11 @@ private:
     wxString& FolderOf(Family family) { return folders_[family == Family::Dos ? 0 : 1]; }
 
     wxWindow* CreateMainPage(wxWindow* parent);
+    wxWindow* CreateVersionPage(wxWindow* parent);
+    wxWindow* CreateOptionsPage(wxWindow* parent);
+    wxWindow* CreateGraphicsPage(wxWindow* parent);
     wxWindow* CreateKeysPage(wxWindow* parent);
+    wxSizer* CreatePageButtons(wxWindow* page, wxButton* defaults, const wxString& what);
     void CreateMenus();
 #ifdef __WXMSW__
     WXLRESULT MSWWindowProc(WXUINT msg, WXWPARAM wParam, WXLPARAM lParam) override;
@@ -47,9 +65,12 @@ private:
     void SetTopmost(bool on);
     void Save();
 
-    // Key Bindings, shown in place of the main page.
-    void OpenKeys();
-    void CloseKeys();
+    // The pages shown in place of the main one: Version, Options, Graphics and Key bindings.
+    void OpenPage(int page);
+    void ApplyPage();
+    void CancelPage();
+    void ClosePage();
+    int FitWidth(wxWindow* page, bool wide) const;
     void FitPage();
     // A new key for action i; the buttons from edited_.
     void ChangeKey(int action);
@@ -71,10 +92,13 @@ private:
     wxChoice* monitor_ = nullptr;
     wxButton* play_ = nullptr;
 
-    // The Key Bindings page: one button per action.
+    // The values on the Version, Options or Graphics page when it was opened, for Cancel.
+    PageValues opened_;
+
+    // The Key bindings page: one button per action.
     std::vector<wxButton*> keyButtons_;
     keys::Bindings bindings_;  // saved
-    keys::Bindings edited_;    // on the Key Bindings page
+    keys::Bindings edited_;    // on the Key bindings page
 
     size_t selected_ = 0;
     wxString folders_[2];  // game folder per family: DOS, Amiga
